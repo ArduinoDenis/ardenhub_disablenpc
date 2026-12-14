@@ -1,23 +1,32 @@
 fx_version 'cerulean'
 game 'gta5'
-author 'arduinodenis.it'
-description 'script che toglie NPC e traffico'
-version '1.0.0'
+author 'ArDenHub'
+description 'ArDenHub DisableNPC 2.0 - open-source population and traffic management'
+version '2.0.0'
 lua54 'yes'
 
 shared_scripts {
-    '@ox_lib/init.lua',
-    'config.lua'
+    'shared/config.lua'
 }
 
 client_scripts {
-    'client.lua'
+    'client/state.lua',
+    'client/zones.lua',
+    'client/performance.lua',
+    'client/cleanup.lua',
+    'client/control.lua',
+    'client/main.lua'
 }
 
 server_scripts {
-    'server.lua'
+    'server/permissions.lua',
+    'server/main.lua'
 }
 
-dependencies {
-    'ox_lib'
+ui_page 'ui/index.html'
+
+files {
+    'ui/index.html',
+    'ui/app.css',
+    'ui/app.js'
 }

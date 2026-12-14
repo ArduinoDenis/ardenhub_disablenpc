@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ArDenHub DisableNPC</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <main id="app" class="shell" aria-hidden="true">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">AH</div>
+                <div><strong>ArDenHub</strong><span>DISABLENPC <i>2.0</i></span></div>
+            </div>
+            <div class="nav-label">CONTROL CENTER</div>
+            <nav>
+                <button class="nav-item active" data-section="overview"><span>◈</span> Dashboard</button>
+                <button class="nav-item" data-section="population"><span>♙</span> Ped &amp; Traffic</button>
+                <button class="nav-item" data-section="police"><span>✦</span> Police control</button>
+                <button class="nav-item" data-section="cleanup"><span>⌁</span> Cleanup manager</button>
+                <button class="nav-item" data-section="zones"><span>◎</span> Zone manager</button>
+            </nav>
+            <div class="sidebar-bottom"><span class="live-dot"></span> Open source edition</div>
+        </aside>
+
+        <section class="workspace">
+            <header class="topbar">
+                <div><span class="eyebrow">SERVER MANAGEMENT</span><h1 id="page-title">Dashboard</h1></div>
+                <div class="top-actions"><span class="zone-pill"><span class="live-dot"></span><b id="active-zone">Rilevamento zona…</b></span><button id="close" class="close-button" aria-label="Chiudi dashboard">×</button></div>
+            </header>
+
+            <div class="content">
+                <section class="page-section active" id="section-overview">
+                    <div class="welcome"><div><span class="eyebrow">POPULATION CONTROL</span><h2>Il tuo server, sotto controllo.</h2><p>Gestisci ped, traffico e densità in tempo reale.</p></div><div class="status-card"><span class="status-orb"></span><div><span class="eyebrow">RESOURCE STATUS</span><strong id="resource-status">ATTIVA</strong></div><label class="switch"><input type="checkbox" data-setting="enabled"><span></span></label></div></div>
+                    <article class="panel runtime-panel">
+                        <div class="panel-heading"><div><span class="eyebrow">RUNTIME STATE</span><h3>Configurazione applicata</h3></div><span id="runtime-module-count" class="panel-tag">--</span></div>
+                        <div class="runtime-meta">
+                            <span>Zona attiva <strong id="runtime-zone">Nessuna zona</strong></span>
+                            <span>Priorità <strong id="runtime-priority">—</strong></span>
+                            <span>Stato zona <strong id="runtime-zone-status">Globale</strong></span>
+                        </div>
+                        <div class="runtime-columns">
+                            <div><span class="eyebrow">CONFIGURAZIONE GLOBALE</span><div id="global-config" class="runtime-values"></div></div>
+                            <div><span class="eyebrow">VALORI EFFETTIVI APPLICATI</span><div id="effective-config" class="runtime-values"></div></div>
+                        </div>
+                        <div id="runtime-modules" class="runtime-modules"></div>
+                    </article>
+                    <div class="stat-grid">
+                        <article class="stat-card"><span class="stat-icon purple">◷</span><span class="eyebrow">FRAME RATE</span><strong><span id="fps">--</span><small> FPS</small></strong><em>Media recente</em></article>
+                        <article class="stat-card"><span class="stat-icon blue">♙</span><span class="eyebrow">ENTITÀ PED</span><strong id="ped-count">--</strong><em>Pool client locale</em></article>
+                        <article class="stat-card"><span class="stat-icon violet">▰</span><span class="eyebrow">VEICOLI</span><strong id="vehicle-count">--</strong><em>Pool client locale</em></article>
+                        <article class="stat-card"><span class="stat-icon cyan">⌁</span><span class="eyebrow">FRAME TIME</span><strong><span id="frame-time">--</span><small> ms</small></strong><em>Media recente</em></article>
+                    </div>
+                    <div class="panel-grid">
+                        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">QUICK CONTROLS</span><h3>Gestione popolazione</h3></div><span class="panel-tag">LIVE</span></div>
+                            <div class="setting-row"><div><strong>Ped ambientali</strong><span>Abilita la popolazione ped</span></div><label class="switch"><input type="checkbox" data-setting="pedsEnabled"><span></span></label></div>
+                            <div class="setting-row"><div><strong>Traffico ambientale</strong><span>Abilita i veicoli in strada</span></div><label class="switch"><input type="checkbox" data-setting="trafficEnabled"><span></span></label></div>
+                            <div class="setting-row"><div><strong>Polizia casuale</strong><span>Blocca la generazione di unità NPC</span></div><label class="switch"><input type="checkbox" data-setting="disableCops"><span></span></label></div>
+                        </article>
+                        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">ZONE AWARE</span><h3>Zona attiva</h3></div><span class="zone-symbol">◎</span></div><div class="zone-feature"><strong id="overview-zone">Rilevamento zona…</strong><p>Le impostazioni specifiche della zona prevalgono sui valori globali.</p><button class="text-button" data-go="zones">Apri zone manager <span>→</span></button></div></article>
+                    </div>
+                </section>
+
+                <section class="page-section" id="section-population">
+                    <div class="section-intro"><span class="eyebrow">POPULATION MANAGER</span><h2>Ped &amp; Traffic</h2><p>Regola la densità della popolazione e del traffico ambientale.</p></div>
+                    <div class="panel-grid">
+                        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">PEDESTRIANS</span><h3>Ped control</h3></div></div>
+                            <div class="setting-row"><div><strong>Gestione ped</strong><span>Applica i moltiplicatori ped</span></div><label class="switch"><input type="checkbox" data-setting="pedsEnabled"><span></span></label></div>
+                            <div class="range-row"><div><strong>Densità ped</strong><output data-output="pedDensity">0.15</output></div><input type="range" min="0" max="1" step="0.05" data-setting="pedDensity"></div>
+                            <div class="range-row"><div><strong>Ped da scenario</strong><output data-output="scenarioDensity">0.15</output></div><input type="range" min="0" max="1" step="0.05" data-setting="scenarioDensity"></div>
+                        </article>
+                        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">VEHICLES</span><h3>Traffic control</h3></div></div>
+                            <div class="setting-row"><div><strong>Gestione traffico</strong><span>Applica i moltiplicatori veicoli</span></div><label class="switch"><input type="checkbox" data-setting="trafficEnabled"><span></span></label></div>
+                            <div class="range-row"><div><strong>Traffico stradale</strong><output data-output="vehicleDensity">0.15</output></div><input type="range" min="0" max="1" step="0.05" data-setting="vehicleDensity"></div>
+                            <div class="range-row"><div><strong>Veicoli casuali</strong><output data-output="randomVehicleDensity">0.15</output></div><input type="range" min="0" max="1" step="0.05" data-setting="randomVehicleDensity"></div>
+                            <div class="range-row"><div><strong>Veicoli parcheggiati</strong><output data-output="parkedVehicleDensity">0.00</output></div><input type="range" min="0" max="1" step="0.05" data-setting="parkedVehicleDensity"></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="page-section" id="section-police">
+                    <div class="section-intro"><span class="eyebrow">EMERGENCY SERVICES</span><h2>Police control</h2><p>Gestisci le unità di polizia NPC, il dispatch e il livello ricercato.</p></div>
+                    <article class="panel narrow-panel">
+                        <div class="setting-row"><div><strong>Blocca polizia NPC</strong><span>Impedisce la generazione di poliziotti casuali</span></div><label class="switch"><input type="checkbox" data-setting="disableCops"><span></span></label></div>
+                        <div class="setting-row"><div><strong>Disabilita dispatch</strong><span>Disattiva il dispatch per i giocatori</span></div><label class="switch"><input type="checkbox" data-setting="disableDispatch"><span></span></label></div>
+                        <div class="setting-row"><div><strong>Disabilita livello ricercato</strong><span>Imposta a zero il massimo livello ricercato</span></div><label class="switch"><input type="checkbox" data-setting="disableWantedLevel"><span></span></label></div>
+                        <div class="setting-row"><div><strong>Blocca barche casuali</strong><span>Disabilita la generazione di barche</span></div><label class="switch"><input type="checkbox" data-setting="disableRandomBoats"><span></span></label></div>
+                        <div class="setting-row"><div><strong>Blocca camion della nettezza</strong><span>Disabilita la generazione dei garbage truck</span></div><label class="switch"><input type="checkbox" data-setting="disableGarbageTrucks"><span></span></label></div>
+                    </article>
+                </section>
+
+                <section class="page-section" id="section-cleanup">
+                    <div class="section-intro"><span class="eyebrow">ENTITY MANAGEMENT</span><h2>Cleanup manager</h2><p>La pulizia è conservativa: entità networked e mission entity vengono protette.</p></div>
+                    <article class="panel narrow-panel">
+                        <div class="setting-row"><div><strong>Cleanup automatico</strong><span>Disattivato di default; opera solo nel raggio locale</span></div><label class="switch"><input type="checkbox" data-setting="cleanupEnabled"><span></span></label></div>
+                        <div class="setting-row"><div><strong>Rimuovi ped ambientali</strong><span>Esclude ped giocatore e ped in veicolo</span></div><label class="switch"><input type="checkbox" data-setting="cleanupPeds"><span></span></label></div>
+                        <div class="setting-row"><div><strong>Rimuovi veicoli vuoti</strong><span>Esclude veicoli occupati e protetti</span></div><label class="switch"><input type="checkbox" data-setting="cleanupVehicles"><span></span></label></div>
+                        <div class="range-row"><div><strong>Raggio cleanup</strong><output data-output="cleanupRadius">150</output></div><input type="range" min="25" max="500" step="25" data-setting="cleanupRadius"></div>
+                        <div class="cleanup-action"><div><strong>Pulizia manuale</strong><span>Usa le opzioni e il raggio configurati</span></div><button id="cleanup-now" class="primary-button">Esegui ora <span>→</span></button></div>
+                    </article>
+                </section>
+
+                <section class="page-section" id="section-zones">
+                    <div class="section-intro"><span class="eyebrow">LOCATION PROFILES</span><h2>Zone manager</h2><p>Le sovrapposizioni sono risolte dalla priorità più alta; aggiungi profili personalizzati in config.lua.</p></div>
+                    <div id="zone-list" class="zone-list"></div>
+                    <article class="note-card"><span class="stat-icon blue">i</span><div><strong>Configurazione avanzata</strong><p>Ogni zona definisce centro, raggio, priorità e override. I valori globali restano attivi per le impostazioni non sovrascritte.</p></div></article>
+                </section>
+                <footer><span>ArDenHub DisableNPC <b>2.0.0</b></span><span>Modifiche runtime non persistenti</span></footer>
+            </div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
