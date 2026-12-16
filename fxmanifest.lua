@@ -1,7 +1,7 @@
 fx_version 'cerulean'
 game 'gta5'
-author 'ArDenHub'
-description 'ArDenHub DisableNPC 2.0 - open-source population and traffic management'
+author 'arduinodenis.it'
+description 'ArDenHub DisableNPC 2.0 - ESX-QBcore-Qbox'
 version '2.0.0'
 lua54 'yes'
 
@@ -28,5 +28,6 @@ ui_page 'ui/index.html'
 files {
     'ui/index.html',
     'ui/app.css',
-    'ui/app.js'
+    'ui/app.js',
+    'settings.json',
 }

@@ -4,6 +4,7 @@ local settings = {}
 local lastCleanupRequest = {}
 local lastUpdateRequest = {}
 local adminRecipients = {}
+local pendingSaveToken = 0
 local booleanSettings = {
     enabled = true,
     pedsEnabled = true,
@@ -45,10 +46,6 @@ local environmentKeys = {
     'cleanupRadius'
 }
 
-for key, value in pairs(Config.settings) do
-    settings[key] = value
-end
-
 local function cloneSettings()
     local copy = {}
     for key, value in pairs(settings) do
@@ -64,6 +61,90 @@ local function cloneEnvironmentSettings()
     end
     return copy
 end
+
+local function isValidSetting(key, value)
+    if booleanSettings[key] then
+        return type(value) == 'boolean'
+    end
+
+    local bounds = numberSettings[key]
+    if bounds then
+        return type(value) == 'number' and value == value and value >= bounds.min and value <= bounds.max
+    end
+
+    return false
+end
+
+local function isPersistenceEnabled()
+    return type(Config.persistence) == 'table' and Config.persistence.enabled == true
+end
+
+local function getPersistenceFile()
+    if type(Config.persistence) == 'table' and type(Config.persistence.file) == 'string' and Config.persistence.file ~= '' then
+        return Config.persistence.file
+    end
+    return 'settings.json'
+end
+
+local function saveSettingsNow()
+    if not isPersistenceEnabled() then
+        return false
+    end
+
+    local payload = cloneEnvironmentSettings()
+    local ok, encoded = pcall(json.encode, payload, { indent = true })
+    if not ok or type(encoded) ~= 'string' then
+        ok, encoded = pcall(json.encode, payload)
+    end
+    if not ok or type(encoded) ~= 'string' then
+        return false
+    end
+
+    local result = SaveResourceFile(GetCurrentResourceName(), getPersistenceFile(), encoded, -1)
+    return result == true or (type(result) == 'number' and result > 0)
+end
+
+local function scheduleSave()
+    if not isPersistenceEnabled() then
+        return
+    end
+
+    pendingSaveToken = pendingSaveToken + 1
+    local token = pendingSaveToken
+    SetTimeout(300, function()
+        if pendingSaveToken == token then
+            saveSettingsNow()
+        end
+    end)
+end
+
+local function loadSettings()
+    for key, value in pairs(Config.settings) do
+        settings[key] = value
+    end
+
+    if not isPersistenceEnabled() then
+        return
+    end
+
+    local raw = LoadResourceFile(GetCurrentResourceName(), getPersistenceFile())
+    if type(raw) ~= 'string' or raw == '' then
+        return
+    end
+
+    local ok, decoded = pcall(json.decode, raw)
+    if not ok or type(decoded) ~= 'table' then
+        return
+    end
+
+    for key, value in pairs(decoded) do
+        if isValidSetting(key, value) then
+            settings[key] = value
+        end
+    end
+end
+
+loadSettings()
 
 local function notifyDenied(playerId)
     TriggerClientEvent('ardenhub_disablenpc:client:denied', playerId)
@@ -158,25 +239,78 @@ RegisterNetEvent('ardenhub_disablenpc:server:updateSetting', function(payload)
 
     local key = payload.key
     local value = payload.value
-    if booleanSettings[key] then
-        if type(value) ~= 'boolean' then
-            sendAdminState(playerId)
-            return
-        end
-    elseif numberSettings[key] then
-        local bounds = numberSettings[key]
-        if type(value) ~= 'number' or value ~= value or value < bounds.min or value > bounds.max then
-            sendAdminState(playerId)
-            return
-        end
-    else
+    if not isValidSetting(key, value) then
         sendAdminState(playerId)
         return
     end
 
     settings[key] = value
+    scheduleSave()
     broadcastEnvironment()
     broadcastAdminState()
+end)
+
+RegisterNetEvent('ardenhub_disablenpc:server:updateSettings', function(payload)
+    local playerId = source
+    if not authorize(playerId) or type(payload) ~= 'table' then
+        return
+    end
+
+    local now = GetGameTimer()
+    if lastUpdateRequest[playerId] and now - lastUpdateRequest[playerId] < 75 then
+        sendAdminState(playerId)
+        return
+    end
+    lastUpdateRequest[playerId] = now
+
+    local updates = {}
+    for key, value in pairs(payload) do
+        if not isValidSetting(key, value) then
+            sendAdminState(playerId)
+            return
+        end
+        updates[key] = value
+    end
+
+    for key, value in pairs(updates) do
+        settings[key] = value
+    end
+
+    scheduleSave()
+    broadcastEnvironment()
+    broadcastAdminState()
+end)
+
+RegisterNetEvent('ardenhub_disablenpc:server:resetSettings', function()
+    local playerId = source
+    if not authorize(playerId) then
+        return
+    end
+
+    local now = GetGameTimer()
+    if lastUpdateRequest[playerId] and now - lastUpdateRequest[playerId] < 250 then
+        sendAdminState(playerId)
+        return
+    end
+    lastUpdateRequest[playerId] = now
+
+    for key, value in pairs(Config.settings) do
+        settings[key] = value
+    end
+
+    scheduleSave()
+    broadcastEnvironment()
+    broadcastAdminState()
+end)
+
+RegisterNetEvent('ardenhub_disablenpc:server:saveSettings', function()
+    local playerId = source
+    if not authorize(playerId) then
+        return
+    end
+
+    local saved = saveSettingsNow()
+    TriggerClientEvent('ardenhub_disablenpc:client:saveResult', playerId, saved, getPersistenceFile())
 end)
 
 RegisterNetEvent('ardenhub_disablenpc:server:cleanupRequest', function()
@@ -187,6 +321,8 @@ RegisterNetEvent('ardenhub_disablenpc:server:cleanupRequest', function()
 
     local now = GetGameTimer()
     if lastCleanupRequest[playerId] and now - lastCleanupRequest[playerId] < 5000 then
+        local remaining = math.ceil((5000 - (now - lastCleanupRequest[playerId])) / 1000)
+        TriggerClientEvent('ardenhub_disablenpc:client:cleanupCooldown', playerId, math.max(1, remaining))
         return
     end
     lastCleanupRequest[playerId] = now
@@ -213,6 +349,7 @@ exports('SetEnabled', function(enabled)
     end
 
     settings.enabled = enabled
+    scheduleSave()
     broadcastEnvironment()
     broadcastAdminState()
     return true
@@ -247,4 +384,14 @@ AddEventHandler('onResourceStart', function(resourceName)
         broadcastAdminRevocation()
         broadcastAdminState()
     end)
+end)
+
+AddEventHandler('onResourceStop', function(resourceName)
+    if resourceName ~= GetCurrentResourceName() then
+        return
+    end
+
+    if isPersistenceEnabled() then
+        saveSettingsNow()
+    end
 end)

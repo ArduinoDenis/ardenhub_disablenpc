@@ -1,5 +1,11 @@
 DisableNPC = DisableNPC or {}
 
+local function setDispatchServices(enabled)
+    for serviceId = 1, 15 do
+        EnableDispatchService(serviceId, enabled)
+    end
+end
+
 local function applyPersistentSettings(settings)
     local playerId = PlayerId()
 
@@ -9,31 +15,50 @@ local function applyPersistentSettings(settings)
     SetRandomBoats(not settings.disableRandomBoats)
     SetGarbageTrucks(not settings.disableGarbageTrucks)
     SetDispatchCopsForPlayer(playerId, not settings.disableDispatch)
+    setDispatchServices(not settings.disableDispatch)
     SetMaxWantedLevel(settings.disableWantedLevel and 0 or 5)
 
     if settings.disableWantedLevel then
         ClearPlayerWantedLevel(playerId)
     end
+
+    local zeroPeds = not settings.pedsEnabled or (settings.pedDensity <= 0.0 and settings.scenarioDensity <= 0.0)
+    local zeroTraffic = not settings.trafficEnabled or (
+        settings.vehicleDensity <= 0.0
+        and settings.randomVehicleDensity <= 0.0
+        and settings.parkedVehicleDensity <= 0.0
+    )
+
+    SetPedPopulationBudget(zeroPeds and 0 or 3)
+    SetVehiclePopulationBudget(zeroTraffic and 0 or 3)
 end
 
 local function restoreDefaults()
     local playerId = PlayerId()
+    SetPedPopulationBudget(3)
+    SetVehiclePopulationBudget(3)
     SetPedDensityMultiplierThisFrame(1.0)
     SetScenarioPedDensityMultiplierThisFrame(1.0, 1.0)
     SetVehicleDensityMultiplierThisFrame(1.0)
     SetRandomVehicleDensityMultiplierThisFrame(1.0)
     SetParkedVehicleDensityMultiplierThisFrame(1.0)
+    SetAmbientVehicleRangeMultiplierThisFrame(1.0)
     SetCreateRandomCops(true)
     SetCreateRandomCopsNotOnScenarios(true)
     SetCreateRandomCopsOnScenarios(true)
     SetRandomBoats(true)
     SetGarbageTrucks(true)
     SetDispatchCopsForPlayer(playerId, true)
+    setDispatchServices(true)
     SetMaxWantedLevel(5)
 end
 
 local function persistentKey(settings)
     return table.concat({
+        tostring(settings.pedsEnabled),
+        tostring(settings.pedDensity <= 0.0 and settings.scenarioDensity <= 0.0),
+        tostring(settings.trafficEnabled),
+        tostring(settings.vehicleDensity <= 0.0 and settings.randomVehicleDensity <= 0.0 and settings.parkedVehicleDensity <= 0.0),
         tostring(settings.disableCops),
         tostring(settings.disableDispatch),
         tostring(settings.disableWantedLevel),
@@ -62,14 +87,21 @@ CreateThread(function()
                     lastPersistentKey = currentPersistentKey
                 end
 
-                SetPedDensityMultiplierThisFrame(settings.pedsEnabled and settings.pedDensity or 0.0)
+                local pedDensity = settings.pedsEnabled and settings.pedDensity or 0.0
                 local scenarioDensity = settings.pedsEnabled and settings.scenarioDensity or 0.0
+                SetPedDensityMultiplierThisFrame(pedDensity)
                 SetScenarioPedDensityMultiplierThisFrame(scenarioDensity, scenarioDensity)
 
                 local trafficDensity = settings.trafficEnabled and settings.vehicleDensity or 0.0
+                local randomDensity = settings.trafficEnabled and settings.randomVehicleDensity or 0.0
+                local parkedDensity = settings.trafficEnabled and settings.parkedVehicleDensity or 0.0
                 SetVehicleDensityMultiplierThisFrame(trafficDensity)
-                SetRandomVehicleDensityMultiplierThisFrame(settings.trafficEnabled and settings.randomVehicleDensity or 0.0)
-                SetParkedVehicleDensityMultiplierThisFrame(settings.trafficEnabled and settings.parkedVehicleDensity or 0.0)
+                SetRandomVehicleDensityMultiplierThisFrame(randomDensity)
+                SetParkedVehicleDensityMultiplierThisFrame(parkedDensity)
+
+                if trafficDensity <= 0.0 and randomDensity <= 0.0 and parkedDensity <= 0.0 then
+                    SetAmbientVehicleRangeMultiplierThisFrame(0.0)
+                end
 
                 DisableNPC.Performance.RecordFrame(GetFrameTime())
                 Wait(0)

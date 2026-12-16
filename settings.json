@@ -1,0 +1,19 @@
+{
+    "randomVehicleDensity": 0.15,
+    "cleanupPeds": true,
+    "pedDensity": 0.15,
+    "cleanupEnabled": false,
+    "disableWantedLevel": true,
+    "disableCops": true,
+    "pedsEnabled": true,
+    "scenarioDensity": 0.15,
+    "enabled": true,
+    "vehicleDensity": 0.15,
+    "cleanupRadius": 150.0,
+    "disableGarbageTrucks": true,
+    "disableRandomBoats": true,
+    "disableDispatch": true,
+    "trafficEnabled": true,
+    "parkedVehicleDensity": 0,
+    "cleanupVehicles": true
+}

@@ -3,10 +3,15 @@ Config = {
         name = 'disablenpc'
     },
 
+    persistence = {
+        enabled = true,
+        file = 'settings.json' -- file di salvataggio impostazioni
+    },
+
     permissions = {
         ace = 'ardenhub.disablenpc',
         frameworkFallback = true,
-        framework = 'auto', -- auto, esx, qbcore
+        framework = 'auto', -- 'auto', 'esx', 'qbcore'
         allowedGroups = {
             'god',
             'owner',
@@ -15,6 +20,7 @@ Config = {
         }
     },
 
+    -- Valori iniziali sincronizzati all'avvio; le densita vanno da 0.0 (nessuno spawn) a 1.0 (default GTA)
     settings = {
         enabled = true,
         pedsEnabled = true,
@@ -32,11 +38,11 @@ Config = {
         cleanupEnabled = false,
         cleanupPeds = true,
         cleanupVehicles = false,
-        cleanupRadius = 150.0
+        cleanupRadius = 150.0 -- metri (25.0 - 500.0)
     },
 
     cleanup = {
-        interval = 30000,
+        interval = 30000, -- millisecondi (minimo 5000)
         ignoreNetworked = true,
         skipMissionEntities = true,
         whitelistModels = {
@@ -47,9 +53,10 @@ Config = {
         }
     },
 
+    -- In caso di sovrapposizione prevale la zona con priority piu alta
     zones = {
         enabled = true,
-        checkInterval = 1000,
+        checkInterval = 1000, -- millisecondi (minimo 250)
         defaultSettings = {},
         definitions = {
             {

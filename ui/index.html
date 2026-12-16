@@ -11,103 +11,499 @@
         <aside class="sidebar">
             <div class="brand">
                 <div class="brand-mark">AH</div>
-                <div><strong>ArDenHub</strong><span>DISABLENPC <i>2.0</i></span></div>
+                <div>
+                    <strong>ArDenHub</strong>
+                    <span>DISABLENPC <i>2.0</i></span>
+                </div>
             </div>
+
             <div class="nav-label">CONTROL CENTER</div>
             <nav>
-                <button class="nav-item active" data-section="overview"><span>◈</span> Dashboard</button>
-                <button class="nav-item" data-section="population"><span>♙</span> Ped &amp; Traffic</button>
-                <button class="nav-item" data-section="police"><span>✦</span> Police control</button>
-                <button class="nav-item" data-section="cleanup"><span>⌁</span> Cleanup manager</button>
-                <button class="nav-item" data-section="zones"><span>◎</span> Zone manager</button>
+                <button class="nav-item active" data-section="overview">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-section="population">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Ped &amp; Traffic</span>
+                </button>
+                <button class="nav-item" data-section="police">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Police Control</span>
+                </button>
+                <button class="nav-item" data-section="cleanup">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                    <span>Cleanup Manager</span>
+                </button>
+                <button class="nav-item" data-section="zones">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Zone Manager</span>
+                </button>
             </nav>
-            <div class="sidebar-bottom"><span class="live-dot"></span> Open source edition</div>
+
+            <div class="sidebar-bottom">
+                <span class="shortcut-hint">Premi <kbd>ESC</kbd> per chiudere</span>
+            </div>
         </aside>
 
         <section class="workspace">
             <header class="topbar">
-                <div><span class="eyebrow">SERVER MANAGEMENT</span><h1 id="page-title">Dashboard</h1></div>
-                <div class="top-actions"><span class="zone-pill"><span class="live-dot"></span><b id="active-zone">Rilevamento zona…</b></span><button id="close" class="close-button" aria-label="Chiudi dashboard">×</button></div>
+                <div>
+                    <span class="eyebrow">SERVER MANAGEMENT</span>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="top-actions">
+                    <button class="zone-pill" data-go="zones" title="Vai al Zone Manager">
+                        <span class="live-dot"></span>
+                        <span id="active-zone">Rilevamento zona…</span>
+                    </button>
+                    <button id="save-settings" class="ghost-button" title="Salva subito le impostazioni correnti su file JSON">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        <span>Salva</span>
+                    </button>
+                    <button id="reset-settings" class="ghost-button" title="Ripristina i valori iniziali di shared/config.lua">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span>Ripristina</span>
+                    </button>
+                    <button id="close" class="close-button" aria-label="Chiudi dashboard" title="Chiudi (ESC)">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
             </header>
 
             <div class="content">
                 <section class="page-section active" id="section-overview">
-                    <div class="welcome"><div><span class="eyebrow">POPULATION CONTROL</span><h2>Il tuo server, sotto controllo.</h2><p>Gestisci ped, traffico e densità in tempo reale.</p></div><div class="status-card"><span class="status-orb"></span><div><span class="eyebrow">RESOURCE STATUS</span><strong id="resource-status">ATTIVA</strong></div><label class="switch"><input type="checkbox" data-setting="enabled"><span></span></label></div></div>
-                    <article class="panel runtime-panel">
-                        <div class="panel-heading"><div><span class="eyebrow">RUNTIME STATE</span><h3>Configurazione applicata</h3></div><span id="runtime-module-count" class="panel-tag">--</span></div>
-                        <div class="runtime-meta">
-                            <span>Zona attiva <strong id="runtime-zone">Nessuna zona</strong></span>
-                            <span>Priorità <strong id="runtime-priority">—</strong></span>
-                            <span>Stato zona <strong id="runtime-zone-status">Globale</strong></span>
+                    <div class="welcome">
+                        <div>
+                            <span class="eyebrow">POPULATION CONTROL</span>
+                            <h2>Il tuo server, sotto controllo.</h2>
+                            <p>Gestisci densità di ped, traffico, polizia ed entità ambientali in tempo reale.</p>
                         </div>
-                        <div class="runtime-columns">
-                            <div><span class="eyebrow">CONFIGURAZIONE GLOBALE</span><div id="global-config" class="runtime-values"></div></div>
-                            <div><span class="eyebrow">VALORI EFFETTIVI APPLICATI</span><div id="effective-config" class="runtime-values"></div></div>
+                        <div class="status-card">
+                            <span class="status-orb" id="status-orb"></span>
+                            <div>
+                                <span class="eyebrow">RESOURCE STATUS</span>
+                                <strong id="resource-status">ATTIVA</strong>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" data-setting="enabled">
+                                <span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="paused-banner" class="alert-banner" hidden>
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <span>La risorsa è attualmente in pausa: sono attivi i valori predefiniti di GTA V. Riattiva lo switch per applicare i profili.</span>
+                    </div>
+
+                    <div class="stat-grid">
+                        <article class="stat-card">
+                            <div class="stat-head">
+                                <span class="stat-icon yellow">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
+                                </span>
+                                <span class="eyebrow">FRAME RATE</span>
+                            </div>
+                            <strong><span id="fps">--</span><small> FPS</small></strong>
+                            <em>Media ultimi 60 frame</em>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-head">
+                                <span class="stat-icon blue">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                </span>
+                                <span class="eyebrow">PED ATTIVI</span>
+                            </div>
+                            <strong id="ped-count">--</strong>
+                            <em>Pool client locale</em>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-head">
+                                <span class="stat-icon violet">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                                </span>
+                                <span class="eyebrow">VEICOLI ATTIVI</span>
+                            </div>
+                            <strong id="vehicle-count">--</strong>
+                            <em>Pool client locale</em>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-head">
+                                <span class="stat-icon cyan">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </span>
+                                <span class="eyebrow">FRAME TIME</span>
+                            </div>
+                            <strong><span id="frame-time">--</span><small> ms</small></strong>
+                            <em>Media recente</em>
+                        </article>
+                    </div>
+
+                    <div class="panel-grid">
+                        <article class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">QUICK CONTROLS</span>
+                                    <h3>Controlli rapidi</h3>
+                                </div>
+                                <span class="panel-tag">LIVE</span>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Ped ambientali</strong>
+                                    <span>Abilita la popolazione pedonale e da scenario</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="pedsEnabled"><span></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Traffico ambientale</strong>
+                                    <span>Abilita i veicoli in circolazione e parcheggiati</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="trafficEnabled"><span></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Blocca polizia NPC</strong>
+                                    <span>Impedisce la generazione automatica di unità di polizia</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="disableCops"><span></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Cleanup automatico</strong>
+                                    <span>Rimuove periodicamente le entità ambientali nel raggio locale</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="cleanupEnabled"><span></span></label>
+                            </div>
+
+                            <div class="preset-block">
+                                <span class="eyebrow">PRESET RAPIDI</span>
+                                <div class="preset-grid" data-preset-group>
+                                    <button class="preset-chip" data-preset="zero">Zero NPC</button>
+                                    <button class="preset-chip" data-preset="light">RP Leggero</button>
+                                    <button class="preset-chip" data-preset="moderate">Moderato</button>
+                                    <button class="preset-chip" data-preset="vanilla">Vanilla</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="panel zone-summary-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">ZONE AWARE</span>
+                                    <h3>Profilo zona attivo</h3>
+                                </div>
+                                <span id="runtime-zone-status" class="panel-tag">Globale</span>
+                            </div>
+                            <div class="zone-feature">
+                                <div class="zone-title-row">
+                                    <strong id="overview-zone">Rilevamento zona…</strong>
+                                    <span class="zone-priority-inline">Priorità <b id="runtime-priority">—</b></span>
+                                </div>
+                                <p>I valori della zona prevalgono sulle impostazioni globali solo per i parametri sovrascritti.</p>
+                            </div>
+                            <div id="zone-overrides-preview" class="override-preview"></div>
+                            <button class="text-button" data-go="zones">
+                                <span>Apri Zone Manager</span>
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                        </article>
+                    </div>
+
+                    <article class="panel modules-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">RUNTIME STATE</span>
+                                <h3>Stato moduli effettivi</h3>
+                            </div>
+                            <span id="runtime-module-count" class="panel-tag">--</span>
                         </div>
                         <div id="runtime-modules" class="runtime-modules"></div>
                     </article>
-                    <div class="stat-grid">
-                        <article class="stat-card"><span class="stat-icon purple">◷</span><span class="eyebrow">FRAME RATE</span><strong><span id="fps">--</span><small> FPS</small></strong><em>Media recente</em></article>
-                        <article class="stat-card"><span class="stat-icon blue">♙</span><span class="eyebrow">ENTITÀ PED</span><strong id="ped-count">--</strong><em>Pool client locale</em></article>
-                        <article class="stat-card"><span class="stat-icon violet">▰</span><span class="eyebrow">VEICOLI</span><strong id="vehicle-count">--</strong><em>Pool client locale</em></article>
-                        <article class="stat-card"><span class="stat-icon cyan">⌁</span><span class="eyebrow">FRAME TIME</span><strong><span id="frame-time">--</span><small> ms</small></strong><em>Media recente</em></article>
-                    </div>
-                    <div class="panel-grid">
-                        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">QUICK CONTROLS</span><h3>Gestione popolazione</h3></div><span class="panel-tag">LIVE</span></div>
-                            <div class="setting-row"><div><strong>Ped ambientali</strong><span>Abilita la popolazione ped</span></div><label class="switch"><input type="checkbox" data-setting="pedsEnabled"><span></span></label></div>
-                            <div class="setting-row"><div><strong>Traffico ambientale</strong><span>Abilita i veicoli in strada</span></div><label class="switch"><input type="checkbox" data-setting="trafficEnabled"><span></span></label></div>
-                            <div class="setting-row"><div><strong>Polizia casuale</strong><span>Blocca la generazione di unità NPC</span></div><label class="switch"><input type="checkbox" data-setting="disableCops"><span></span></label></div>
-                        </article>
-                        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">ZONE AWARE</span><h3>Zona attiva</h3></div><span class="zone-symbol">◎</span></div><div class="zone-feature"><strong id="overview-zone">Rilevamento zona…</strong><p>Le impostazioni specifiche della zona prevalgono sui valori globali.</p><button class="text-button" data-go="zones">Apri zone manager <span>→</span></button></div></article>
-                    </div>
                 </section>
 
                 <section class="page-section" id="section-population">
-                    <div class="section-intro"><span class="eyebrow">POPULATION MANAGER</span><h2>Ped &amp; Traffic</h2><p>Regola la densità della popolazione e del traffico ambientale.</p></div>
-                    <div class="panel-grid">
-                        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">PEDESTRIANS</span><h3>Ped control</h3></div></div>
-                            <div class="setting-row"><div><strong>Gestione ped</strong><span>Applica i moltiplicatori ped</span></div><label class="switch"><input type="checkbox" data-setting="pedsEnabled"><span></span></label></div>
-                            <div class="range-row"><div><strong>Densità ped</strong><output data-output="pedDensity">0.15</output></div><input type="range" min="0" max="1" step="0.05" data-setting="pedDensity"></div>
-                            <div class="range-row"><div><strong>Ped da scenario</strong><output data-output="scenarioDensity">0.15</output></div><input type="range" min="0" max="1" step="0.05" data-setting="scenarioDensity"></div>
+                    <div class="section-intro-row">
+                        <div class="section-intro">
+                            <span class="eyebrow">POPULATION MANAGER</span>
+                            <h2>Ped &amp; Traffic</h2>
+                            <p>Regola i moltiplicatori di densità della popolazione pedonale e del traffico stradale.</p>
+                        </div>
+                        <div class="preset-grid" data-preset-group>
+                            <button class="preset-chip" data-preset="zero">Zero NPC</button>
+                            <button class="preset-chip" data-preset="light">RP Leggero</button>
+                            <button class="preset-chip" data-preset="moderate">Moderato</button>
+                            <button class="preset-chip" data-preset="vanilla">Vanilla</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-grid equal-grid">
+                        <article class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">PEDESTRIANS</span>
+                                    <h3>Ped control</h3>
+                                </div>
+                                <span class="panel-tag subtle" id="peds-state-badge">ATTIVO</span>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Gestione ped</strong>
+                                    <span>Applica i moltiplicatori pedonali e scenario</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="pedsEnabled"><span></span></label>
+                            </div>
+                            <div class="dependent-group" id="ped-sliders-group">
+                                <div class="range-row" data-range-key="pedDensity">
+                                    <div>
+                                        <span class="range-label">
+                                            <strong>Densità ped</strong>
+                                            <em class="override-badge" data-override="pedDensity" hidden></em>
+                                        </span>
+                                        <output data-output="pedDensity">0.15</output>
+                                    </div>
+                                    <input type="range" min="0" max="1" step="0.05" data-setting="pedDensity">
+                                </div>
+                                <div class="range-row" data-range-key="scenarioDensity">
+                                    <div>
+                                        <span class="range-label">
+                                            <strong>Ped da scenario</strong>
+                                            <em class="override-badge" data-override="scenarioDensity" hidden></em>
+                                        </span>
+                                        <output data-output="scenarioDensity">0.15</output>
+                                    </div>
+                                    <input type="range" min="0" max="1" step="0.05" data-setting="scenarioDensity">
+                                </div>
+                            </div>
                         </article>
-                        <article class="panel"><div class="panel-heading"><div><span class="eyebrow">VEHICLES</span><h3>Traffic control</h3></div></div>
-                            <div class="setting-row"><div><strong>Gestione traffico</strong><span>Applica i moltiplicatori veicoli</span></div><label class="switch"><input type="checkbox" data-setting="trafficEnabled"><span></span></label></div>
-                            <div class="range-row"><div><strong>Traffico stradale</strong><output data-output="vehicleDensity">0.15</output></div><input type="range" min="0" max="1" step="0.05" data-setting="vehicleDensity"></div>
-                            <div class="range-row"><div><strong>Veicoli casuali</strong><output data-output="randomVehicleDensity">0.15</output></div><input type="range" min="0" max="1" step="0.05" data-setting="randomVehicleDensity"></div>
-                            <div class="range-row"><div><strong>Veicoli parcheggiati</strong><output data-output="parkedVehicleDensity">0.00</output></div><input type="range" min="0" max="1" step="0.05" data-setting="parkedVehicleDensity"></div>
+
+                        <article class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">VEHICLES</span>
+                                    <h3>Traffic control</h3>
+                                </div>
+                                <span class="panel-tag subtle" id="traffic-state-badge">ATTIVO</span>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Gestione traffico</strong>
+                                    <span>Applica i moltiplicatori per veicoli in strada e parcheggiati</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="trafficEnabled"><span></span></label>
+                            </div>
+                            <div class="dependent-group" id="traffic-sliders-group">
+                                <div class="range-row" data-range-key="vehicleDensity">
+                                    <div>
+                                        <span class="range-label">
+                                            <strong>Traffico stradale</strong>
+                                            <em class="override-badge" data-override="vehicleDensity" hidden></em>
+                                        </span>
+                                        <output data-output="vehicleDensity">0.15</output>
+                                    </div>
+                                    <input type="range" min="0" max="1" step="0.05" data-setting="vehicleDensity">
+                                </div>
+                                <div class="range-row" data-range-key="randomVehicleDensity">
+                                    <div>
+                                        <span class="range-label">
+                                            <strong>Veicoli casuali</strong>
+                                            <em class="override-badge" data-override="randomVehicleDensity" hidden></em>
+                                        </span>
+                                        <output data-output="randomVehicleDensity">0.15</output>
+                                    </div>
+                                    <input type="range" min="0" max="1" step="0.05" data-setting="randomVehicleDensity">
+                                </div>
+                                <div class="range-row" data-range-key="parkedVehicleDensity">
+                                    <div>
+                                        <span class="range-label">
+                                            <strong>Veicoli parcheggiati</strong>
+                                            <em class="override-badge" data-override="parkedVehicleDensity" hidden></em>
+                                        </span>
+                                        <output data-output="parkedVehicleDensity">0.00</output>
+                                    </div>
+                                    <input type="range" min="0" max="1" step="0.05" data-setting="parkedVehicleDensity">
+                                </div>
+                            </div>
                         </article>
                     </div>
                 </section>
 
                 <section class="page-section" id="section-police">
-                    <div class="section-intro"><span class="eyebrow">EMERGENCY SERVICES</span><h2>Police control</h2><p>Gestisci le unità di polizia NPC, il dispatch e il livello ricercato.</p></div>
-                    <article class="panel narrow-panel">
-                        <div class="setting-row"><div><strong>Blocca polizia NPC</strong><span>Impedisce la generazione di poliziotti casuali</span></div><label class="switch"><input type="checkbox" data-setting="disableCops"><span></span></label></div>
-                        <div class="setting-row"><div><strong>Disabilita dispatch</strong><span>Disattiva il dispatch per i giocatori</span></div><label class="switch"><input type="checkbox" data-setting="disableDispatch"><span></span></label></div>
-                        <div class="setting-row"><div><strong>Disabilita livello ricercato</strong><span>Imposta a zero il massimo livello ricercato</span></div><label class="switch"><input type="checkbox" data-setting="disableWantedLevel"><span></span></label></div>
-                        <div class="setting-row"><div><strong>Blocca barche casuali</strong><span>Disabilita la generazione di barche</span></div><label class="switch"><input type="checkbox" data-setting="disableRandomBoats"><span></span></label></div>
-                        <div class="setting-row"><div><strong>Blocca camion della nettezza</strong><span>Disabilita la generazione dei garbage truck</span></div><label class="switch"><input type="checkbox" data-setting="disableGarbageTrucks"><span></span></label></div>
-                    </article>
+                    <div class="section-intro">
+                        <span class="eyebrow">EMERGENCY &amp; AMBIENT SERVICES</span>
+                        <h2>Police Control</h2>
+                        <p>Controlla la generazione di unità di polizia NPC, dispatch, livello ricercato e veicoli speciali.</p>
+                    </div>
+                    <div class="panel-grid equal-grid">
+                        <article class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">LAW ENFORCEMENT</span>
+                                    <h3>Polizia &amp; Ricercato</h3>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Blocca polizia NPC</strong>
+                                    <span>Impedisce lo spawn di pattuglie e poliziotti casuali</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="disableCops"><span></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Disabilita dispatch</strong>
+                                    <span>Disattiva le risposte automatiche del dispatch NPC</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="disableDispatch"><span></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Disabilita livello ricercato</strong>
+                                    <span>Blocca il livello ricercato massimo a zero stelle</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="disableWantedLevel"><span></span></label>
+                            </div>
+                        </article>
+
+                        <article class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">SPECIAL VEHICLES</span>
+                                    <h3>Veicoli speciali</h3>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Blocca barche casuali</strong>
+                                    <span>Disabilita la generazione ambientale di imbarcazioni</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="disableRandomBoats"><span></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Blocca camion nettezza</strong>
+                                    <span>Disabilita lo spawn dei veicoli della nettezza urbana</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="disableGarbageTrucks"><span></span></label>
+                            </div>
+                        </article>
+                    </div>
                 </section>
 
                 <section class="page-section" id="section-cleanup">
-                    <div class="section-intro"><span class="eyebrow">ENTITY MANAGEMENT</span><h2>Cleanup manager</h2><p>La pulizia è conservativa: entità networked e mission entity vengono protette.</p></div>
-                    <article class="panel narrow-panel">
-                        <div class="setting-row"><div><strong>Cleanup automatico</strong><span>Disattivato di default; opera solo nel raggio locale</span></div><label class="switch"><input type="checkbox" data-setting="cleanupEnabled"><span></span></label></div>
-                        <div class="setting-row"><div><strong>Rimuovi ped ambientali</strong><span>Esclude ped giocatore e ped in veicolo</span></div><label class="switch"><input type="checkbox" data-setting="cleanupPeds"><span></span></label></div>
-                        <div class="setting-row"><div><strong>Rimuovi veicoli vuoti</strong><span>Esclude veicoli occupati e protetti</span></div><label class="switch"><input type="checkbox" data-setting="cleanupVehicles"><span></span></label></div>
-                        <div class="range-row"><div><strong>Raggio cleanup</strong><output data-output="cleanupRadius">150</output></div><input type="range" min="25" max="500" step="25" data-setting="cleanupRadius"></div>
-                        <div class="cleanup-action"><div><strong>Pulizia manuale</strong><span>Usa le opzioni e il raggio configurati</span></div><button id="cleanup-now" class="primary-button">Esegui ora <span>→</span></button></div>
-                    </article>
+                    <div class="section-intro">
+                        <span class="eyebrow">ENTITY MANAGEMENT</span>
+                        <h2>Cleanup Manager</h2>
+                        <p>Gestisci la pulizia automatica o manuale delle entità ambientali non protette nell'area locale.</p>
+                    </div>
+                    <div class="panel-grid">
+                        <article class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">CLEANUP SETTINGS</span>
+                                    <h3>Configurazione pulizia</h3>
+                                </div>
+                                <span class="panel-tag subtle" id="cleanup-state-badge">DISATTIVO</span>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Cleanup automatico</strong>
+                                    <span>Esegue la pulizia periodica nel raggio configurato</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="cleanupEnabled"><span></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Rimuovi ped ambientali</strong>
+                                    <span>Esclude giocatori e pedoni a bordo di veicoli</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="cleanupPeds"><span></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Rimuovi veicoli vuoti</strong>
+                                    <span>Esclude veicoli occupati o guidati</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" data-setting="cleanupVehicles"><span></span></label>
+                            </div>
+                            <div class="range-row">
+                                <div>
+                                    <span class="range-label"><strong>Raggio cleanup</strong></span>
+                                    <output data-output="cleanupRadius">150 m</output>
+                                </div>
+                                <input type="range" min="25" max="500" step="25" data-setting="cleanupRadius">
+                            </div>
+                            <div class="cleanup-action">
+                                <div>
+                                    <strong>Pulizia manuale immediata</strong>
+                                    <span>Applica i filtri e il raggio sopra indicati (cooldown 5s)</span>
+                                </div>
+                                <button id="cleanup-now" class="primary-button">
+                                    <span>Esegui ora</span>
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="panel safety-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">SAFETY GUARANTEES</span>
+                                    <h3>Protezioni attive</h3>
+                                </div>
+                            </div>
+                            <ul class="safety-list">
+                                <li>
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><strong>Entità di script e giocatori</strong><span>Veicoli e ped creati da altri script o giocatori restano intatti</span></div>
+                                </li>
+                                <li>
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><strong>Mission entities</strong><span>Entità marcate per missioni o lavori non vengono toccate</span></div>
+                                </li>
+                                <li>
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><strong>Modelli in whitelist</strong><span>I modelli definiti in shared/config.lua sono sempre esclusi</span></div>
+                                </li>
+                                <li>
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                    <div><strong>Veicoli occupati</strong><span>Solo i veicoli privi di conducente e passeggeri vengono rimossi</span></div>
+                                </li>
+                            </ul>
+                        </article>
+                    </div>
                 </section>
 
                 <section class="page-section" id="section-zones">
-                    <div class="section-intro"><span class="eyebrow">LOCATION PROFILES</span><h2>Zone manager</h2><p>Le sovrapposizioni sono risolte dalla priorità più alta; aggiungi profili personalizzati in config.lua.</p></div>
+                    <div class="section-intro-row">
+                        <div class="section-intro">
+                            <span class="eyebrow">LOCATION PROFILES</span>
+                            <h2>Zone Manager</h2>
+                            <p>Le sovrapposizioni vengono risolte dalla priorità più alta; personalizza le zone in <code>shared/config.lua</code>.</p>
+                        </div>
+                        <span id="zones-enabled-pill" class="panel-tag">ZONE ATTIVE</span>
+                    </div>
                     <div id="zone-list" class="zone-list"></div>
-                    <article class="note-card"><span class="stat-icon blue">i</span><div><strong>Configurazione avanzata</strong><p>Ogni zona definisce centro, raggio, priorità e override. I valori globali restano attivi per le impostazioni non sovrascritte.</p></div></article>
+                    <article class="note-card">
+                        <span class="stat-icon blue">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        </span>
+                        <div>
+                            <strong>Come funzionano gli override di zona</strong>
+                            <p>Ogni zona definisce centro, raggio, priorità e impostazioni dedicate. I parametri non sovrascritti ereditano automaticamente la configurazione globale.</p>
+                        </div>
+                    </article>
                 </section>
-                <footer><span>ArDenHub DisableNPC <b>2.0.0</b></span><span>Modifiche runtime non persistenti</span></footer>
+
+                <footer>
+                    <span>ArDenHub DisableNPC <b>2.0.0</b></span>
+                    <span id="persistence-status">Salvataggio automatico su settings.json</span>
+                </footer>
             </div>
+
+            <div id="toast-container" class="toast-container" aria-live="polite"></div>
         </section>
     </main>
     <script src="app.js"></script>

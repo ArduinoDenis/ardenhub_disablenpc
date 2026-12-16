@@ -1,18 +1,29 @@
 DisableNPC = DisableNPC or {}
 
+local function buildDashboardPayload()
+    local zoneState = DisableNPC.GetZoneState()
+    local persistence = type(Config.persistence) == 'table' and Config.persistence or {}
+    return {
+        settings = DisableNPC.Settings,
+        defaults = Config.settings,
+        effective = zoneState.effective,
+        zone = zoneState,
+        zones = Config.zones.definitions,
+        zonesEnabled = Config.zones.enabled == true,
+        persistence = {
+            enabled = persistence.enabled == true,
+            file = type(persistence.file) == 'string' and persistence.file ~= '' and persistence.file or 'settings.json'
+        }
+    }
+end
+
 local function openDashboard(settings)
     DisableNPC.SetSettings(settings)
-    local zoneState = DisableNPC.GetZoneState()
     DisableNPC.UIOpen = true
     SetNuiFocus(true, true)
     SendNUIMessage({
         action = 'open',
-        data = {
-            settings = DisableNPC.Settings,
-            effective = zoneState.effective,
-            zone = zoneState,
-            zones = Config.zones.definitions
-        }
+        data = buildDashboardPayload()
     })
     DisableNPC.Performance.Start()
 end
@@ -24,15 +35,9 @@ local function sendRuntimeToDashboard()
         return
     end
 
-    local zoneState = DisableNPC.GetZoneState()
     SendNUIMessage({
         action = 'runtime',
-        data = {
-            settings = DisableNPC.Settings,
-            effective = zoneState.effective,
-            zone = zoneState,
-            zones = Config.zones.definitions
-        }
+        data = buildDashboardPayload()
     })
 end
 
@@ -51,21 +56,55 @@ RegisterNetEvent('ardenhub_disablenpc:client:adminRevoked', function()
     DisableNPC.Performance.Stop()
     DisableNPC.SetSettings(DisableNPC.EnvironmentSettings)
     SetNuiFocus(false, false)
+    SendNUIMessage({ action = 'close' })
 end)
 
 RegisterNetEvent('ardenhub_disablenpc:client:denied', function()
     DisableNPC.UIOpen = false
     DisableNPC.Performance.Stop()
     SetNuiFocus(false, false)
+    SendNUIMessage({ action = 'close' })
 
     TriggerEvent('chat:addMessage', {
-        color = { 180, 90, 255 },
+        color = { 250, 204, 21 },
         args = { 'ArDenHub DisableNPC', 'Non hai i permessi ACE o framework richiesti.' }
     })
 end)
 
 RegisterNetEvent('ardenhub_disablenpc:client:cleanup', function()
-    DisableNPC.CleanupNearby(true)
+    local removedPeds, removedVehicles = DisableNPC.CleanupNearby(true)
+    if DisableNPC.UIOpen then
+        SendNUIMessage({
+            action = 'cleanupResult',
+            data = {
+                peds = removedPeds or 0,
+                vehicles = removedVehicles or 0
+            }
+        })
+    end
+end)
+
+RegisterNetEvent('ardenhub_disablenpc:client:cleanupCooldown', function(remaining)
+    if DisableNPC.UIOpen then
+        SendNUIMessage({
+            action = 'cleanupCooldown',
+            data = {
+                remaining = remaining or 1
+            }
+        })
+    end
+end)
+
+RegisterNetEvent('ardenhub_disablenpc:client:saveResult', function(saved, fileName)
+    if DisableNPC.UIOpen then
+        SendNUIMessage({
+            action = 'saveResult',
+            data = {
+                saved = saved == true,
+                file = fileName or 'settings.json'
+            }
+        })
+    end
 end)
 
 RegisterNetEvent('ardenhub_disablenpc:client:zoneChanged', function(zoneState)
@@ -86,6 +125,26 @@ RegisterNUICallback('updateSetting', function(payload, callback)
     end
 
     TriggerServerEvent('ardenhub_disablenpc:server:updateSetting', payload)
+    callback({ ok = true })
+end)
+
+RegisterNUICallback('updateSettings', function(payload, callback)
+    if type(payload) ~= 'table' then
+        callback({ ok = false })
+        return
+    end
+
+    TriggerServerEvent('ardenhub_disablenpc:server:updateSettings', payload)
+    callback({ ok = true })
+end)
+
+RegisterNUICallback('resetSettings', function(_, callback)
+    TriggerServerEvent('ardenhub_disablenpc:server:resetSettings')
+    callback({ ok = true })
+end)
+
+RegisterNUICallback('saveSettings', function(_, callback)
+    TriggerServerEvent('ardenhub_disablenpc:server:saveSettings')
     callback({ ok = true })
 end)
 
